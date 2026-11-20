@@ -2,14 +2,17 @@
 import { computed, ref, watch } from 'vue';
 
 import FlipbookViewer from './components/FlipbookViewer.vue';
+import PartyVideoModal from './components/PartyVideoModal.vue';
 import TreeCanvas from './components/TreeCanvas.vue';
 import TreeCue from './components/TreeCue.vue';
 import { useCalendarPhase } from './composables/useCalendarPhase.js';
 import { useFlipbookRoute } from './composables/useFlipbookRoute.js';
 import { CALENDAR_YEAR, ENTRIES } from './content_manifest/manifest.js';
 import { getMastheadCopy } from './content_manifest/masthead.js';
+import { assetUrl } from './utils/assetUrl.js';
 
 const NOT_YET_CUE_MS = 1100;
+const PARTY_VIDEO_SRC = assetUrl('content/party_all_the_time.mp4');
 
 const { phase, unlockedThroughDay } = useCalendarPhase(CALENDAR_YEAR);
 const masthead = computed(() => getMastheadCopy(phase.value, unlockedThroughDay.value));
@@ -17,6 +20,7 @@ const masthead = computed(() => getMastheadCopy(phase.value, unlockedThroughDay.
 const notYetCue = ref(null);
 const hoverCue = ref(null);
 const isSceneUnavailable = ref(false);
+const showPartyVideo = ref(false);
 let cueId = 0;
 
 function isUnlocked(entry) {
@@ -39,6 +43,13 @@ watch(
   },
   { immediate: true },
 );
+
+// Party easter egg is landing-only — never share the screen with a flipbook.
+watch(activeEntry, (entry) => {
+  if (entry) {
+    showPartyVideo.value = false;
+  }
+});
 
 function openEntry(entry) {
   if (!isUnlocked(entry)) {
@@ -67,7 +78,7 @@ function showHover(entry, point) {
   <TreeCanvas
     :entries="ENTRIES"
     :unlocked-through-day="unlockedThroughDay"
-    :is-paused="Boolean(activeEntry)"
+    :is-paused="Boolean(activeEntry) || showPartyVideo"
     @open="openEntry"
     @locked="showNotYet"
     @hover="showHover"
@@ -93,6 +104,24 @@ function showHover(entry, point) {
 
   <TreeCue v-if="notYetCue" :key="notYetCue.id" text="not yet" :x="notYetCue.x" :y="notYetCue.y" is-fading />
   <TreeCue v-else-if="hoverCue && !activeEntry" :text="hoverCue.text" :x="hoverCue.x" :y="hoverCue.y" />
+
+  <p v-if="!activeEntry" class="made-by">
+    <button type="button" class="made-by__head" aria-label="Play party video" @click="showPartyVideo = true">
+      <img :src="assetUrl('content/mark_head.png')" alt="" />
+    </button>
+    <span>
+      made with love by
+      <a href="https://wetsandwich.com/" target="_blank" rel="noopener noreferrer">mark</a>
+    </span>
+  </p>
+
+  <PartyVideoModal
+    v-if="!activeEntry"
+    :open="showPartyVideo"
+    :src="PARTY_VIDEO_SRC"
+    @close="showPartyVideo = false"
+  />
+
   <FlipbookViewer v-if="activeEntry" :key="activeEntry.id" :entry="activeEntry" @close="closeIssue" />
 </template>
 
@@ -174,5 +203,47 @@ p {
   color: var(--ink-soft);
   opacity: 0.55;
   cursor: default;
+}
+
+.made-by {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--neon-pink);
+  font-size: 0.85rem;
+  font-weight: 200;
+  letter-spacing: 0.01em;
+}
+
+.made-by__head {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.made-by__head img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.made-by a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.made-by a:hover,
+.made-by a:focus-visible {
+  text-decoration-thickness: 2px;
 }
 </style>
