@@ -2,11 +2,13 @@
 import { computed, ref, watch } from 'vue';
 
 import FlipbookViewer from './components/FlipbookViewer.vue';
+import FlipCountdown from './components/FlipCountdown.vue';
 import PartyVideoModal from './components/PartyVideoModal.vue';
 import TreeCanvas from './components/TreeCanvas.vue';
 import TreeCue from './components/TreeCue.vue';
 import { useCalendarPhase } from './composables/useCalendarPhase.js';
 import { useFlipbookRoute } from './composables/useFlipbookRoute.js';
+import { useOpenCountdown } from './composables/useOpenCountdown.js';
 import { CALENDAR_YEAR, ENTRIES } from './content_manifest/manifest.js';
 import { getMastheadCopy } from './content_manifest/masthead.js';
 import { assetUrl } from './utils/assetUrl.js';
@@ -14,8 +16,10 @@ import { assetUrl } from './utils/assetUrl.js';
 const NOT_YET_CUE_MS = 1100;
 const PARTY_VIDEO_SRC = assetUrl('content/party_all_the_time.mp4');
 
-const { phase, unlockedThroughDay } = useCalendarPhase(CALENDAR_YEAR);
-const masthead = computed(() => getMastheadCopy(phase.value, unlockedThroughDay.value));
+const { phase, unlockedThroughDay, torontoDate } = useCalendarPhase(CALENDAR_YEAR);
+const masthead = computed(() => getMastheadCopy(phase.value, unlockedThroughDay.value, torontoDate.value));
+const isBeforeOpen = computed(() => phase.value === 'before');
+const { parts: openCountdownParts } = useOpenCountdown(CALENDAR_YEAR, isBeforeOpen);
 
 const notYetCue = ref(null);
 const hoverCue = ref(null);
@@ -89,8 +93,11 @@ function showHover(entry, point) {
     <h1>blunt snowboard magazine</h1>
     <p>{{ masthead.tagline }}</p>
     <p class="status">{{ masthead.status }}</p>
+    <p v-if="masthead.today" class="today">{{ masthead.today }}</p>
     <p v-if="masthead.aside" class="aside">{{ masthead.aside }}</p>
   </header>
+
+  <FlipCountdown v-if="isBeforeOpen" :parts="openCountdownParts" />
 
   <nav class="ornament-index" :class="{ 'is-visible': isSceneUnavailable }" aria-label="Ornaments">
     <ul>
@@ -154,6 +161,12 @@ p {
 
 .status {
   margin-top: 0.6em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.today {
+  margin-top: 0.3em;
   color: var(--ink);
   font-weight: 700;
 }

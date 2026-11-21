@@ -10,17 +10,23 @@ const RECHECK_INTERVAL_MS = 30_000;
 export function useCalendarPhase(calendarYear) {
   const dateOverride = import.meta.env.DEV ? parseDateOverride(window.location.search) : null;
 
-  const evaluate = () =>
-    getCalendarPhase(dateOverride ?? consoleUnlockDate.value ?? getTorontoDate(new Date()), calendarYear);
+  const resolveDate = () => dateOverride ?? consoleUnlockDate.value ?? getTorontoDate(new Date());
+
+  const evaluate = () => {
+    const torontoDate = resolveDate();
+    return { torontoDate, ...getCalendarPhase(torontoDate, calendarYear) };
+  };
 
   const initial = evaluate();
   const phase = ref(initial.phase);
   const unlockedThroughDay = ref(initial.unlockedThroughDay);
+  const torontoDate = ref(initial.torontoDate);
 
   const refresh = () => {
     const next = evaluate();
     phase.value = next.phase;
     unlockedThroughDay.value = next.unlockedThroughDay;
+    torontoDate.value = next.torontoDate;
   };
 
   watch(consoleUnlockDate, refresh);
@@ -41,5 +47,5 @@ export function useCalendarPhase(calendarYear) {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
   });
 
-  return { phase, unlockedThroughDay };
+  return { phase, unlockedThroughDay, torontoDate };
 }
