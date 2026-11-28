@@ -18,7 +18,7 @@ Off-white full-bleed page. Centerpiece: realistic Three.js Christmas tree that a
 
 
 
-~25 Blunt issues + December gap fillers (ephemera: photos, ads, stickers, interviews from the collection) hang as cover-sized ornaments.
+22 Blunt issues hang as cover-sized ornaments. Three burner days (Dec 1, 3, 4) unlock nothing so the math fits a 25-day advent; issues fill the other days in volume order.
 
 
 
@@ -28,23 +28,19 @@ Unlock timezone: America/Toronto.
 
 
 
-Before Dec 1 → everything grayed, teaser only
+Before Dec 1 → everything grayed, teaser only (countdown + short hero)
 
 
 
-Each Toronto midnight → that day’s ornament lights up and becomes clickable
+Each Toronto midnight → that day’s calendar slot unlocks; issue ornaments light when their assigned day is reached (volume number ≠ December date)
 
 
 
-Magazines → open issue (PDF link for v1; flipbook later)
+Magazines → open flipbook
 
 
 
-Extras → whatever fits (lightbox / gallery / short viewer)
-
-
-
-After Dec 31 → full archive, all lit and openable
+After Dec 25 → full archive, all lit and openable
 
 
 

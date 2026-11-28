@@ -222,15 +222,15 @@ p {
 
 .made-by {
   position: fixed;
-  left: max(1rem, env(safe-area-inset-left));
-  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  left: max(0.55rem, env(safe-area-inset-left));
+  bottom: max(0.45rem, env(safe-area-inset-bottom));
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.35rem;
   margin: 0;
   color: var(--neon-pink);
-  font-size: 0.85rem;
+  font-size: 0.7rem;
   font-weight: 200;
   letter-spacing: 0.01em;
 }
@@ -244,8 +244,8 @@ p {
 }
 
 .made-by__head img {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 1.55rem;
+  height: 1.55rem;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;

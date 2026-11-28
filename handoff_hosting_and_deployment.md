@@ -4,7 +4,7 @@ Paste this into a new chat. Goal: get the site live on a free tier, with the fli
 
 ## Project snapshot
 
-- **What it is:** a single-page advent calendar. A Three.js Christmas tree whose ornaments are the 22 Blunt snowboard magazine issues. One unlocks per day, Dec 1–25 (America/Toronto midnight), with three "burner" days (Dec 1, 11, and 22). Unlocked ornaments open a full-screen page-turning flipbook.
+- **What it is:** a single-page advent calendar. A Three.js Christmas tree whose ornaments are the 22 Blunt snowboard magazine issues. Calendar runs Dec 1–25 (America/Toronto midnight) with three burner days (**Dec 1, 3, and 4**) that unlock nothing; the 22 issues fill the remaining days in volume order (so Volume 1 lands on Dec 2, not Dec 1). Unlocked ornaments open a full-screen page-turning flipbook.
 - **Local path:** `~/Desktop/personal_🚨/random_images_____random_junk/_magazines/blunt/bluntmagazineminutiae`. The folder name is legacy; the package is named `bluntsnowboardmagazine`.
 - **Stack:** Vite 8, Vue 3, Three.js 0.187, `page-flip` 2.0.7. Node 26, npm 11. Plain CSS, no router.
 - **Not a git repo yet.** No remote and no CI.

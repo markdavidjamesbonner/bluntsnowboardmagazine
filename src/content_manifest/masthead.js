@@ -1,5 +1,3 @@
-import { formatDayList } from '../utils/formatDayList.js';
-
 const TAGLINE =
   'The complete Blunt Snowboard magazine collection. In an advent calendar. Happy holidays from us!';
 
@@ -8,7 +6,7 @@ export const BURNER_DAYS = [1, 3, 4];
 
 // Lives behind the corner info icon — never fixed hero copy.
 export const ISSUES_SHORTFALL_TIP =
-  `There’s 25 days in an advent calendar and only 22 issues of Blunt. December ${formatDayList(BURNER_DAYS)} unlock nothing — no new magazine those days.`;
+  'There’s 25 days in an advent calendar and only 22 issues of Blunt. Burner-days unlock nothing — no new magazine those days.';
 
 const todayDateFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',

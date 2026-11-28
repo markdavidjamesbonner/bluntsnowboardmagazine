@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { formatDayList } from '../utils/formatDayList.js';
 import { BURNER_DAYS, ISSUES_SHORTFALL_TIP, formatTodayLine, getMastheadCopy } from './masthead.js';
 
 test('burner days are Dec 1, 3, and 4', () => {
   assert.deepEqual(BURNER_DAYS, [1, 3, 4]);
 });
 
-test('shortfall tip is built from BURNER_DAYS', () => {
+test('shortfall tip keeps the schedule vague', () => {
   assert.match(ISSUES_SHORTFALL_TIP, /25 days/);
   assert.match(ISSUES_SHORTFALL_TIP, /22 issues/);
-  assert.match(ISSUES_SHORTFALL_TIP, new RegExp(`December ${formatDayList(BURNER_DAYS)} unlock nothing`));
+  assert.match(ISSUES_SHORTFALL_TIP, /Burner-days unlock nothing/);
+  assert.doesNotMatch(ISSUES_SHORTFALL_TIP, /December \d/);
 });
 
 test('before December is tagline only — shortfall tip is for the info icon', () => {

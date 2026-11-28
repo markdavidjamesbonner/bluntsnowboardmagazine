@@ -203,10 +203,10 @@ Expected: Netlify deploy succeeds.
 - [ ] `curl -sI https://wetsandwich.com/blunt` → `301` to `/blunt/`; `/blunt/` → `200 text/html` with the advent `index.html` (not the Quasar shell).
 - [ ] Homepage `https://wetsandwich.com/#/` still loads normally.
 - [ ] Tree renders; ornament covers load from `wetsandwich.com/blunt/content/...`.
-- [ ] Before Dec 1 nothing is unlocked; date behaviour verified via `npm run dev` with `?date=2026-12-01`, `?date=2026-12-11`, and `?date=2026-12-25`.
+- [ ] Before Dec 1 nothing is unlocked; date behaviour verified via `npm run dev` with `?date=2026-12-01` (burner — no new issue), `?date=2026-12-02` (Volume 1), `?date=2026-12-05` (Volume 2), and `?date=2026-12-25` (all open).
 - [ ] Deep link to a locked issue (`/blunt/#/issue-12` today) lands on the tree.
 - [ ] Via `VITE_FLIPBOOK_BASE_URL=https://blunt-flipbook.pages.dev/ npm run dev` with `?date=2026-12-25`, a flipbook opens, turns pages, shows thumbnails, and zooms; images come from `blunt-flipbook.pages.dev` with the immutable cache header.
-- [ ] On Dec 1, recheck the live site with no override: the Dec 1 ornament opens and its pages load.
+- [ ] On Dec 2 (first issue day), recheck the live site with no override: Volume 1 opens and its pages load.
 - [ ] Repeat on a phone.
 
 ## Rollback
