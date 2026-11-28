@@ -90,7 +90,7 @@ function showHover(entry, point) {
   />
 
   <header class="hero">
-    <h1>blunt snowboard magazine</h1>
+    <h1>the blunt snowboard magazine advent calendar</h1>
     <p>{{ masthead.tagline }}</p>
     <p class="status">{{ masthead.status }}</p>
     <p v-if="masthead.today" class="today">{{ masthead.today }}</p>
@@ -157,6 +157,26 @@ p {
   color: var(--ink-soft);
   font-size: clamp(0.95rem, 1.25vw, 1.15rem);
   line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: max(2.4vh, env(safe-area-inset-top));
+  }
+
+  h1 {
+    font-size: clamp(1.55rem, 7.4vw, 2rem);
+  }
+
+  p {
+    margin-top: 0.55em;
+    max-width: 32ch;
+    font-size: 0.92rem;
+  }
+
+  .status {
+    margin-top: 0.45em;
+  }
 }
 
 .status {

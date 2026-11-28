@@ -1,7 +1,7 @@
 const TAGLINE =
-  'The complete Blunt Snowboard magazine collection. One day at a time, mostly following a path to the ultimate celebration of our Lord and Savior – Jesus Christ. Happy holidays!';
+  'The complete Blunt Snowboard magazine collection. In an advent calendar. Happy holidays from us!';
 
-const STATUS_BEFORE = 'There’s 25 days in an advent calendar and only 22 issues of Blunt, so it isn’t ideal.';
+const STATUS_BEFORE = '*there’s 25 days in an advent calendar and only 22 issues of Blunt.';
 const STATUS_OPENING_DAY = 'Opens Today!';
 const STATUS_OPENED = 'Opened December 1st';
 

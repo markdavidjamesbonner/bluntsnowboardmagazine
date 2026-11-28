@@ -1,4 +1,4 @@
-# blunt snowboard magazine
+# the blunt snowboard magazine advent calendar
 
 Single-page advent calendar for the complete Blunt collection. Vue + Vite + Three.js. Unlocks on America/Toronto midnights through December.
 

@@ -154,6 +154,7 @@ export class TreeScene {
 
   // Frames the whole tree: height-limited on landscape, width-limited on portrait, with the
   // tree anchored low so the hero brand sits in the open sky above the narrow top.
+  // On phone portrait the look-at sits a bit higher so the tip clears the longer masthead.
   resize() {
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
@@ -161,13 +162,19 @@ export class TreeScene {
       return;
     }
     const aspect = width / height;
+    const isPhonePortrait = aspect < 0.72;
     const tanHalfFov = Math.tan((FIELD_OF_VIEW * Math.PI) / 360);
-    const fitHeightDistance = (TREE_HEIGHT * 1.36) / 2 / tanHalfFov;
+    // Phone: tiny extra vertical margin + a mild look-up so the tip clears the masthead
+    // without dumping the tree into the lower third of the screen.
+    const heightFit = isPhonePortrait ? 1.4 : 1.36;
+    const fitHeightDistance = (TREE_HEIGHT * heightFit) / 2 / tanHalfFov;
     const fitWidthDistance = (TREE_BASE_RADIUS + 0.35) / (tanHalfFov * aspect);
     const distance = Math.max(fitHeightDistance, fitWidthDistance);
     const visibleHalfHeight = distance * tanHalfFov;
 
-    const targetY = Math.max(TREE_HEIGHT * 0.47, visibleHalfHeight * 0.7);
+    const midTree = TREE_HEIGHT * (isPhonePortrait ? 0.5 : 0.47);
+    const lookBias = isPhonePortrait ? 0.78 : 0.7;
+    const targetY = Math.max(midTree, visibleHalfHeight * lookBias);
     this.controls.target.set(0, targetY, 0);
     this.controls.minDistance = distance * 0.5;
     this.controls.maxDistance = distance * 1.15;
