@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 
 import FlipbookViewer from './components/FlipbookViewer.vue';
 import FlipCountdown from './components/FlipCountdown.vue';
+import OpenDateCorner from './components/OpenDateCorner.vue';
 import PartyVideoModal from './components/PartyVideoModal.vue';
 import TreeCanvas from './components/TreeCanvas.vue';
 import TreeCue from './components/TreeCue.vue';
@@ -92,12 +93,14 @@ function showHover(entry, point) {
   <header class="hero">
     <h1>the blunt snowboard magazine advent calendar</h1>
     <p>{{ masthead.tagline }}</p>
-    <p class="status">{{ masthead.status }}</p>
-    <p v-if="masthead.today" class="today">{{ masthead.today }}</p>
-    <p v-if="masthead.aside" class="aside">{{ masthead.aside }}</p>
   </header>
 
-  <FlipCountdown v-if="isBeforeOpen" :parts="openCountdownParts" />
+  <FlipCountdown v-if="isBeforeOpen" :parts="openCountdownParts" :tip="masthead.tip" />
+  <OpenDateCorner
+    v-else-if="masthead.footerDate"
+    :date-label="masthead.footerDate"
+    :tip="masthead.tip"
+  />
 
   <nav class="ornament-index" :class="{ 'is-visible': isSceneUnavailable }" aria-label="Ornaments">
     <ul>
@@ -173,27 +176,6 @@ p {
     max-width: 32ch;
     font-size: 0.92rem;
   }
-
-  .status {
-    margin-top: 0.45em;
-  }
-}
-
-.status {
-  margin-top: 0.6em;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.today {
-  margin-top: 0.3em;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.aside {
-  margin-top: 0.3em;
-  font-size: clamp(0.85rem, 1.05vw, 1rem);
 }
 
 /* Keyboard / assistive path to the same ornaments: hidden until focused, shown if WebGL fails. */

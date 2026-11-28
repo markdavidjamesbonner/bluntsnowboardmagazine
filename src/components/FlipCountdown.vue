@@ -2,10 +2,15 @@
 import { computed } from 'vue';
 
 import FlipDigit from './FlipDigit.vue';
+import InfoTip from './InfoTip.vue';
 
 const props = defineProps({
   parts: {
     type: Object,
+    required: true,
+  },
+  tip: {
+    type: String,
     required: true,
   },
 });
@@ -31,7 +36,10 @@ const accessibleLabel = computed(() => {
 
 <template>
   <div class="flip-countdown" role="timer" :aria-label="accessibleLabel">
-    <p class="flip-countdown__label">Blunt opens in:</p>
+    <p class="flip-countdown__label">
+      <InfoTip :tip="tip" />
+      <span>Blunt opens in:</span>
+    </p>
     <div class="flip-countdown__board" aria-hidden="true">
       <template v-for="(group, index) in groups" :key="group.key">
         <div class="flip-countdown__group">
@@ -64,6 +72,10 @@ const accessibleLabel = computed(() => {
 }
 
 .flip-countdown__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
   margin: 0 0 0.35em;
   color: var(--ink);
   font-size: 0.9rem;

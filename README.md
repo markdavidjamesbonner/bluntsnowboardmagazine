@@ -13,10 +13,11 @@ npm test
 
 Dev date override: `?date=2026-12-14`
 
-## Masthead
+## Masthead / corner
 
-- **Before Dec 1:** flip-digit countdown (days → centiseconds) to Toronto midnight Dec 1, bottom-right.
-- **During / after:** `Opened December 1st` (or `Opens Today!` on Dec 1) plus `Today: …`. Burner-day asides fill the three non-issue days.
+- Hero stays short: title + tagline only.
+- **Before Dec 1:** flip-digit countdown (days → centiseconds) bottom-right, with an info icon for the 25-days / 22-issues tip.
+- **During / after:** countdown is replaced by `Today: …` plus the same info icon — tip isn’t fixed on screen.
 
 ## Deploy notes
 
