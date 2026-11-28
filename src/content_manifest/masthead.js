@@ -1,12 +1,14 @@
+import { formatDayList } from '../utils/formatDayList.js';
+
 const TAGLINE =
   'The complete Blunt Snowboard magazine collection. In an advent calendar. Happy holidays from us!';
 
-// Days that unlock nothing — schedule only; not shown as on-page copy.
+// Days that unlock nothing — issues fill the other Dec 1–25 slots in volume order.
 export const BURNER_DAYS = [1, 3, 4];
 
 // Lives behind the corner info icon — never fixed hero copy.
 export const ISSUES_SHORTFALL_TIP =
-  'There’s 25 days in an advent calendar and only 22 issues of Blunt, so a few days unlock nothing.';
+  `There’s 25 days in an advent calendar and only 22 issues of Blunt. December ${formatDayList(BURNER_DAYS)} unlock nothing — no new magazine those days.`;
 
 const todayDateFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',

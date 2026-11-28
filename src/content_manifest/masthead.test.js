@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { formatDayList } from '../utils/formatDayList.js';
 import { BURNER_DAYS, ISSUES_SHORTFALL_TIP, formatTodayLine, getMastheadCopy } from './masthead.js';
 
 test('burner days are Dec 1, 3, and 4', () => {
   assert.deepEqual(BURNER_DAYS, [1, 3, 4]);
+});
+
+test('shortfall tip is built from BURNER_DAYS', () => {
+  assert.match(ISSUES_SHORTFALL_TIP, /25 days/);
+  assert.match(ISSUES_SHORTFALL_TIP, /22 issues/);
+  assert.match(ISSUES_SHORTFALL_TIP, new RegExp(`December ${formatDayList(BURNER_DAYS)} unlock nothing`));
 });
 
 test('before December is tagline only — shortfall tip is for the info icon', () => {
@@ -18,8 +25,6 @@ test('once open, the corner date still carries the shortfall tip', () => {
   const copy = getMastheadCopy('during', 14, { year: 2026, month: 12, day: 14 });
   assert.equal(copy.footerDate, 'Today: December 14, 2026');
   assert.equal(copy.tip, ISSUES_SHORTFALL_TIP);
-  assert.match(copy.tip, /25 days/);
-  assert.match(copy.tip, /22 issues/);
 });
 
 test('after Christmas the corner tip remains', () => {

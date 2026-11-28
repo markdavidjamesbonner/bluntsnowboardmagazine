@@ -16,7 +16,7 @@ Dev date override: `?date=2026-12-14`
 ## Masthead / corner
 
 - Hero stays short: title + tagline only.
-- **Before Dec 1:** flip-digit countdown (days → centiseconds) bottom-right, with an info icon for the 25-days / 22-issues tip.
+- **Before Dec 1:** flip-digit countdown (days → centiseconds) bottom-right, with an info icon naming the burner days (`BURNER_DAYS`).
 - **During / after:** countdown is replaced by `Today: …` plus the same info icon — tip isn’t fixed on screen.
 
 ## Deploy notes
