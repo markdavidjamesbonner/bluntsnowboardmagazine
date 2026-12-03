@@ -18,7 +18,7 @@ Off-white full-bleed page. Centerpiece: realistic Three.js Christmas tree that a
 
 
 
-22 Blunt issues hang as cover-sized ornaments. Three burner days (Dec 1, 3, 4) unlock nothing so the math fits a 25-day advent; issues fill the other days in volume order.
+22 Blunt issues hang as cover-sized ornaments. Three burner days (Dec 1, 3, 18) unlock nothing so the math fits a 25-day advent; issues fill the other days in volume order.
 
 
 

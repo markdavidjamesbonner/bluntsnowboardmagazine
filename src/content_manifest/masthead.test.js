@@ -3,8 +3,8 @@ import { test } from 'node:test';
 
 import { BURNER_DAYS, ISSUES_SHORTFALL_TIP, formatTodayLine, getMastheadCopy } from './masthead.js';
 
-test('burner days are Dec 1, 3, and 4', () => {
-  assert.deepEqual(BURNER_DAYS, [1, 3, 4]);
+test('burner days are Dec 1, 3, and 18', () => {
+  assert.deepEqual(BURNER_DAYS, [1, 3, 18]);
 });
 
 test('shortfall tip keeps the schedule vague', () => {

@@ -2,7 +2,7 @@ const TAGLINE =
   'The complete Blunt Snowboard magazine collection. In an advent calendar. Happy holidays from us!';
 
 // Days that unlock nothing — issues fill the other Dec 1–25 slots in volume order.
-export const BURNER_DAYS = [1, 3, 4];
+export const BURNER_DAYS = [1, 3, 18];
 
 // Lives behind the corner info icon — never fixed hero copy.
 export const ISSUES_SHORTFALL_TIP =

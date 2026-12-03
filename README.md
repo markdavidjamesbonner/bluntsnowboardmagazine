@@ -18,7 +18,7 @@ Console preview: `blunt.unlock('…', 'YYYY-MM-DD')` (passphrase required)
 
 ## Schedule
 
-- 22 issues over Dec 1–25. Burner days **`BURNER_DAYS = [1, 3, 4]`** unlock nothing; issues fill the other days in volume order (Volume 1 on Dec 2, Volume 2 on Dec 5, … last volume on Christmas).
+- 22 issues over Dec 1–25. Burner days **`BURNER_DAYS = [1, 3, 18]`** unlock nothing; issues fill the other days in volume order (Volume 1 on Dec 2, Volume 2 on Dec 4, … last volume on Christmas).
 - Unlock is by calendar day (`entry.day <= today`), so **volume number ≠ December date**.
 
 ## Masthead / corners
