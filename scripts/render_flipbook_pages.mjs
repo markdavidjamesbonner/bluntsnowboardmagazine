@@ -23,6 +23,23 @@ const THUMB_LONG_EDGE = 220;
 const PAGE_QUALITY = 78;
 const THUMB_QUALITY = 70;
 
+// Volume 3.2’s interior PDF pages are landscape media boxes with portrait content.
+// Rotate those rasters 90° CCW so the flipbook matches every other issue.
+const ROTATE_LANDSCAPE_CCW_ISSUE_IDS = new Set(['issue-03-2']);
+
+/**
+ * @param {import('@napi-rs/canvas').Canvas} source
+ * @returns {import('@napi-rs/canvas').Canvas}
+ */
+function rotateCanvasCounterClockwise(source) {
+  const rotated = createCanvas(source.height, source.width);
+  const context = rotated.getContext('2d');
+  context.translate(0, source.width);
+  context.rotate(-Math.PI / 2);
+  context.drawImage(source, 0, 0);
+  return rotated;
+}
+
 const shouldForce = process.argv.includes('--force');
 const onlyId = process.argv.find((argument) => argument.startsWith('--only='))?.slice('--only='.length);
 
@@ -64,14 +81,20 @@ async function renderIssue(issue, manifest) {
       const unscaled = page.getViewport({ scale: 1 });
       const scale = PAGE_LONG_EDGE / Math.max(unscaled.width, unscaled.height);
       const viewport = page.getViewport({ scale });
-      // The first page fixes the book's shape; later pages are fitted into it by the viewer.
-      aspect ??= unscaled.width / unscaled.height;
 
-      const canvas = createCanvas(Math.round(viewport.width), Math.round(viewport.height));
+      let canvas = createCanvas(Math.round(viewport.width), Math.round(viewport.height));
       const context = canvas.getContext('2d');
       context.fillStyle = '#ffffff';
       context.fillRect(0, 0, canvas.width, canvas.height);
       await page.render({ canvas, canvasContext: context, viewport }).promise;
+
+      if (ROTATE_LANDSCAPE_CCW_ISSUE_IDS.has(issue.id) && canvas.width > canvas.height) {
+        canvas = rotateCanvasCounterClockwise(canvas);
+      }
+
+      // First page (after any rotation) fixes the book's shape; the viewer fits later pages into it.
+      aspect ??= canvas.width / canvas.height;
+
       writeFileSync(path.join(issueDirectory, flipbookPageFile('page', pageNumber)), await canvas.encode('webp', PAGE_QUALITY));
 
       const thumbScale = THUMB_LONG_EDGE / Math.max(canvas.width, canvas.height);
